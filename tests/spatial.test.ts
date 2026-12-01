@@ -5,14 +5,15 @@ import type { FeatureCollection, Point, Polygon } from "geojson";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createApp } from "../api/app";
-import { createDbClient } from "../api/db";
+import { createApp } from "../api/app.js";
+import { createDbClient } from "../api/db.js";
 import {
   isValidCoordinate,
   parseBBoxParam,
   type BoundaryFeatureProperties,
   type FacilityFeatureProperties,
-} from "../api/geojson";
+} from "../api/geojson.js";
+import { GET as vercelGet, OPTIONS as vercelOptions, normalizeVercelRequest } from "../api/index.js";
 import {
   computeRadiusBBox,
   filterPointsInPolygon,
@@ -20,8 +21,8 @@ import {
   rankPointsWithinRadius,
   type NearbyAnalysisResponse,
   type RegionAnalysisResponse,
-} from "../api/spatial";
-import { seedIntoClient } from "../scripts/seed";
+} from "../api/spatial.js";
+import { seedIntoClient } from "../scripts/seed.js";
 
 describe("GeoJSON & EPSG:4326 Validation (api/geojson.ts)", () => {
   it("validates WGS84 coordinates and rejects out-of-range values", () => {
@@ -411,5 +412,49 @@ describe("Hono REST & GeoJSON API Integration (Isolated :memory: libSQL)", () =>
     const html = await docsRes.text();
     expect(html).toContain('data-url="/api/openapi"');
     expect(html).toContain("@scalar/api-reference");
+  });
+});
+
+describe("Vercel Serverless Web Entry (api/index.ts)", () => {
+  it("restores rewritten /api/index?__geotematik_path=... URLs while preserving query params", () => {
+    const rewritten = new Request(
+      "https://geomatik.vercel.app/api/index?__geotematik_path=v1/facilities&category=faskes&search=RSUI",
+    );
+    const normalized = normalizeVercelRequest(rewritten);
+    const parsed = new URL(normalized.url);
+
+    expect(parsed.pathname).toBe("/api/v1/facilities");
+    expect(parsed.searchParams.get("__geotematik_path")).toBeNull();
+    expect(parsed.searchParams.get("category")).toBe("faskes");
+    expect(parsed.searchParams.get("search")).toBe("RSUI");
+  });
+
+  it("strips helper query param even when Vercel preserves the original /api/... pathname", () => {
+    const preserved = new Request(
+      "https://geomatik.vercel.app/api/v1/boundaries?__geotematik_path=v1/boundaries&kota_kab=Kota+Depok",
+    );
+    const normalized = normalizeVercelRequest(preserved);
+    const parsed = new URL(normalized.url);
+
+    expect(parsed.pathname).toBe("/api/v1/boundaries");
+    expect(parsed.searchParams.get("__geotematik_path")).toBeNull();
+    expect(parsed.searchParams.get("kota_kab")).toBe("Kota Depok");
+  });
+
+  it("handles Web Request GET and OPTIONS exports cleanly", async () => {
+    const openapiRes = await vercelGet(
+      new Request("https://geomatik.vercel.app/api/index?__geotematik_path=openapi"),
+    );
+    expect(openapiRes.status).toBe(200);
+    const spec = (await openapiRes.json()) as { openapi: string };
+    expect(spec.openapi).toBe("3.1.0");
+
+    const preflightRes = await vercelOptions(
+      new Request("https://geomatik.vercel.app/api/index?__geotematik_path=v1/health", {
+        method: "OPTIONS",
+      }),
+    );
+    expect(preflightRes.status).toBe(204);
+    expect(preflightRes.headers.get("access-control-allow-origin")).toBe("*");
   });
 });
