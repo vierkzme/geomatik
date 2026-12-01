@@ -1,4 +1,4 @@
-import { app } from "./app.js";
+import { app } from "./_lib/app.js";
 
 const REWRITE_PATH_PARAM = "__geotematik_path";
 

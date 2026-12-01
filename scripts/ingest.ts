@@ -4,14 +4,14 @@ import { feature, point } from "@turf/helpers";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { createDbClient, resolveDbConfig } from "../api/db.js";
+import { createDbClient, resolveDbConfig } from "../api/_lib/db.js";
 import {
   type BBoxTuple,
   type FacilityCategory,
   isFacilityCategory,
   validateAndNormalizePolygon,
   validatePointGeometry,
-} from "../api/geojson.js";
+} from "../api/_lib/geojson.js";
 
 type IngestMode = "auto" | "boundaries" | "facilities";
 

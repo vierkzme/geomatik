@@ -5,14 +5,14 @@ import type { FeatureCollection, Point, Polygon } from "geojson";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createApp } from "../api/app.js";
-import { createDbClient } from "../api/db.js";
+import { createApp } from "../api/_lib/app.js";
+import { createDbClient } from "../api/_lib/db.js";
 import {
   isValidCoordinate,
   parseBBoxParam,
   type BoundaryFeatureProperties,
   type FacilityFeatureProperties,
-} from "../api/geojson.js";
+} from "../api/_lib/geojson.js";
 import { GET as vercelGet, OPTIONS as vercelOptions, normalizeVercelRequest } from "../api/index.js";
 import {
   computeRadiusBBox,
@@ -21,7 +21,7 @@ import {
   rankPointsWithinRadius,
   type NearbyAnalysisResponse,
   type RegionAnalysisResponse,
-} from "../api/spatial.js";
+} from "../api/_lib/spatial.js";
 import { seedIntoClient } from "../scripts/seed.js";
 
 describe("GeoJSON & EPSG:4326 Validation (api/geojson.ts)", () => {

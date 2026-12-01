@@ -517,6 +517,11 @@ export function renderDocsHtml(): string {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GeoTematik API Documentation (OpenAPI 3.1)</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%23FFFFFF' stroke='%230B3B59' stroke-width='2'/%3E%3Cpath d='M5 15.5C8 14 10 9.5 13 9.5C16 9.5 16.5 13 19 12' stroke='%230B3B59' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='9.5' r='2.2' fill='%230F6B78'/%3E%3C/svg%3E"
+    />
     <style>
       :root {
         --scalar-font: "IBM Plex Sans", system-ui, -apple-system, sans-serif;

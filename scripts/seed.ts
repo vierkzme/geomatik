@@ -3,12 +3,12 @@ import type { Client } from "@libsql/client";
 import booleanPointInPolygon from "@turf/boolean-point-in-polygon";
 import { feature, point } from "@turf/helpers";
 import type { Polygon, Position } from "geojson";
-import { createDbClient, resolveDbConfig } from "../api/db.js";
+import { createDbClient, resolveDbConfig } from "../api/_lib/db.js";
 import {
   type BBoxTuple,
   type FacilityCategory,
   validateAndNormalizePolygon,
-} from "../api/geojson.js";
+} from "../api/_lib/geojson.js";
 
 interface RawSubdistrictSpec {
   kode_wilayah: string;

@@ -46,7 +46,7 @@ Designed as a flagship engineering portfolio for the **Pranata Komputer (APIG 01
 | **Automated Spatial & API Tests** | `14 / 14` passing in `52 ms` (isolated `:memory:` libSQL) | [`tests/spatial.test.ts`](./tests/spatial.test.ts) |
 | **10,174-Point Covering BBox Probe (`1 km`)** | `1.001 ms` -> `0.152 ms` (**`6.59x` speedup**, `COVERING INDEX`) | [`scripts/benchmark.ts`](./scripts/benchmark.ts) |
 | **10,174-Point Stage-1 BBox Row Fetch (`1 km`)** | `1.605 ms` -> `0.803 ms` (**`2.00x` speedup**, `SEARCH USING INDEX`) | [`scripts/init_db.sql`](./scripts/init_db.sql) |
-| **10,174-Point Full 2-Stage Nearby (`1 km` / `3 km`)** | `1.266 ms` (`1.61x`) / `9.622 ms` (`1.02x`, zero full table scans) | [`api/spatial.ts`](./api/spatial.ts) |
+| **10,174-Point Full 2-Stage Nearby (`1 km` / `3 km`)** | `1.266 ms` (`1.61x`) / `9.622 ms` (`1.02x`, zero full table scans) | [`api/_lib/spatial.ts`](./api/_lib/spatial.ts) |
 | **Production Bundle (`npm run build`)** | `550 ms`, `0` warnings (`55 kB` app chunk + split vendor chunks) | [`vite.config.ts`](./vite.config.ts) |
 | **UI Cartographic Tokens & Markers** | Editorial Cartographic Light theme, zero emoji markers | [`src/index.css`](./src/index.css) |
 
@@ -56,7 +56,9 @@ Designed as a flagship engineering portfolio for the **Pranata Komputer (APIG 01
 
 ```text
 geotematik/
-├── api/                  # Hono serverless entry (index.ts), local server (server.ts), routes, Turso DB, 2-stage spatial, OpenAPI
+├── api/
+│   ├── index.ts          # Single Vercel Serverless Function entry point (/api/*)
+│   └── _lib/             # Internal Hono routes, Turso DB, 2-stage spatial engine, OpenAPI, local server
 ├── src/                  # React 19 + Vite 8 + Tailwind v4 + Leaflet UI components, typed API client, geospatial types
 ├── scripts/              # init_db.sql, init_db.ts, seed.ts, ingest.ts, benchmark.ts
 ├── data/
