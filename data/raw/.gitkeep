@@ -1,0 +1,4 @@
+# Place public EPSG:4326 GeoJSON files here for ingestion via `npm run db:ingest`
+# Examples:
+# - Ina-Geoportal BIG administrative boundaries: https://tanahair.indonesia.go.id/portal-web/unduh
+# - Geofabrik OpenStreetMap Java facility extracts: https://download.geofabrik.de/asia/indonesia/java/index.html

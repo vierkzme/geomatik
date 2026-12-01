@@ -1,0 +1,81 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8264, -6.3652]
+      },
+      "properties": {
+        "name": "Klinik Satelit Makara UI",
+        "amenity": "clinic",
+        "addr:street": "Jl. Lingkar Kampus UI, Beji, Kota Depok",
+        "source": "OpenStreetMap Sample"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8544, -6.4646]
+      },
+      "properties": {
+        "name": "Halte Stasiun Cibinong Utara",
+        "highway": "bus_stop",
+        "addr:street": "Jl. Stasiun Cibinong, Kabupaten Bogor",
+        "source": "OpenStreetMap Sample"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.7941, -6.4852]
+      },
+      "properties": {
+        "nama": "SMPN 1 Bojonggede",
+        "kategori": "pendidikan",
+        "sub_kategori": "SMP Negeri",
+        "alamat": "Jl. Raya Bojonggede, Kabupaten Bogor",
+        "sumber_data": "GeoTematik Sample Fixture"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [107.6191, -6.9175]
+      },
+      "properties": {
+        "name": "RS Hasan Sadikin Bandung (Out-of-Study-Area Warning Test)",
+        "amenity": "hospital",
+        "addr:street": "Jl. Pasteur No. 38, Kota Bandung",
+        "source": "OpenStreetMap Sample"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8211, -95.4]
+      },
+      "properties": {
+        "nama": "Invalid Coordinate Facility (Out of EPSG:4326)",
+        "kategori": "faskes",
+        "sub_kategori": "Klinik"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8185, -6.3921]
+      },
+      "properties": {
+        "name": "Bangku Taman Margonda (Unmapped OSM Amenity)",
+        "amenity": "bench"
+      }
+    }
+  ]
+}
