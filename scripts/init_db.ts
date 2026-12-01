@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { createDbClient, resolveDbConfig } from "../api/db";
+import { createDbClient, resolveDbConfig } from "../api/db.js";
 
 async function main(): Promise<void> {
   const config = resolveDbConfig();

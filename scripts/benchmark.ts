@@ -4,9 +4,9 @@ import { readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
-import { createDbClient, resolveDbConfig } from "../api/db";
-import { analyzeNearbyFacilities, computeRadiusBBox } from "../api/spatial";
-import { seedIntoClient } from "./seed";
+import { createDbClient, resolveDbConfig } from "../api/db.js";
+import { analyzeNearbyFacilities, computeRadiusBBox } from "../api/spatial.js";
+import { seedIntoClient } from "./seed.js";
 
 interface BenchmarkCliOptions {
   dbUrl?: string;

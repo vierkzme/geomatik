@@ -2,14 +2,14 @@ import type { Client } from "@libsql/client";
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
-import { getDb, getDbMode, type DatabaseMode } from "./db";
+import { getDb, getDbMode, type DatabaseMode } from "./db.js";
 import {
   type BBoxTuple,
   type FacilityCategory,
   isFacilityCategory,
   parseBBoxParam,
-} from "./geojson";
-import { openApiSpec, renderDocsHtml } from "./openapi";
+} from "./geojson.js";
+import { openApiSpec, renderDocsHtml } from "./openapi.js";
 import {
   analyzeNearbyFacilities,
   analyzeRegionByKode,
@@ -18,7 +18,7 @@ import {
   queryFacilitiesGeoJson,
   queryFacilityRows,
   queryLayerMetadata,
-} from "./spatial";
+} from "./spatial.js";
 
 export interface AppOptions {
   db?: Client;

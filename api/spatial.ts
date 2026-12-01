@@ -11,7 +11,7 @@ import {
   toBoundaryFeature,
   toFacilityPointFeature,
   toFeatureCollection,
-} from "./geojson";
+} from "./geojson.js";
 
 const METERS_PER_DEGREE_LAT = 111_320;
 const BBOX_SAFETY_FACTOR = 1.02;
