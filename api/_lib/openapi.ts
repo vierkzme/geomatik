@@ -4,7 +4,7 @@ export const openApiSpec = {
     title: "GeoTematik — Thematic Geospatial Public Facility API",
     version: "1.0.0",
     description:
-      "Standards-compliant REST & GeoJSON (RFC 7946, EPSG:4326) API for public facility mapping and 2-stage spatial analysis (Turso SQL BBox pre-filtering + Turf.js geometry precision) across Kota Depok and Kabupaten Bogor. Designed for the Badan Informasi Geospasial (BIG) Pranata Komputer (APIG 01) portfolio.",
+      "Standards-compliant REST & GeoJSON (RFC 7946, EPSG:4326) API for public facility mapping and 2-stage spatial analysis (Turso SQL BBox pre-filtering + Turf.js geometry precision) across Kota Depok and Kabupaten Bogor.",
   },
   servers: [
     {
@@ -16,7 +16,7 @@ export const openApiSpec = {
     { name: "System", description: "Operational health and database connectivity" },
     {
       name: "Metadata",
-      description: "Thematic layer registry aligned with Standar Data Geospasial BIG",
+      description: "Thematic geospatial layer metadata registry (EPSG:4326)",
     },
     {
       name: "Geospatial Layers",
@@ -52,7 +52,7 @@ export const openApiSpec = {
     "/api/v1/layers": {
       get: {
         tags: ["Metadata"],
-        summary: "List thematic layer metadata aligned with Standar Data Geospasial BIG",
+        summary: "List thematic geospatial layer metadata (EPSG:4326)",
         responses: {
           "200": {
             description: "Thematic layer metadata catalog",

@@ -296,7 +296,7 @@ function buildBenchmarkMarkdown(params: {
 
 Quantify the real-world query-plan and latency impact of the composite B-Tree index **\`idx_facilities_lat_lng (lat, lng)\`** across **2-stage spatial queries** (Stage-1 SQL Bounding-Box pre-filtering + Stage-2 Turf.js Haversine refinement) over a **${totalRows.toLocaleString("en-US")}-point** dataset in SQLite/libSQL (Turso engine).
 
-This benchmark demonstrates transparent, honest SQL query optimization for **Badan Informasi Geospasial (BIG — Pranata Komputer APIG 01)**:
+This benchmark demonstrates transparent, honest SQL query optimization for thematic geospatial workloads:
 1. Proves via verbatim \`EXPLAIN QUERY PLAN\` output that \`idx_facilities_lat_lng\` replaces full table scans (\`SCAN public_facilities\`) with index range scans (\`SEARCH public_facilities USING INDEX idx_facilities_lat_lng\`).
 2. Measures both **high-selectivity queries (\`1 km\`, ${pct1k}% of table)** and **broader urban-corridor queries (\`3 km\`, ${pct3k}% of table)**, exposing where index range lookup dominates versus where row-fetch/JS serialization becomes the bottleneck.
 

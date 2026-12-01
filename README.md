@@ -4,7 +4,7 @@
 
 **GeoTematik** is a lightweight, production-ready Thematic WebGIS portal built for mapping and analyzing public facility coverage (**healthcare / `faskes`**, **education / `pendidikan`**, and **transportation / `transportasi`**) across **Kota Depok** and **Kabupaten Bogor**, Indonesia.
 
-Designed as a flagship engineering portfolio for the **Pranata Komputer (APIG 01)** position at the **Deputy for Thematic Geospatial Information, Badan Informasi Geospasial (BIG)**, GeoTematik combines strict `EPSG:4326` spatial accuracy, transparent raw SQL optimization on **Turso (libSQL)**, automated **Vitest** verification, **OpenAPI 3.1** documentation, and an institutional cartographic UI (*Atlas Instansi Modern*) — all inside a **single TypeScript repository** requiring **zero Docker, zero Next.js/SSR, and zero ORM**.
+GeoTematik is a thematic WebGIS platform combining strict `EPSG:4326` spatial accuracy, transparent raw SQL optimization on **Turso (libSQL)**, automated **Vitest** verification, **OpenAPI 3.1** documentation, and an institutional cartographic UI (*Atlas Instansi Modern*) — all inside a **single TypeScript repository** requiring **zero Docker, zero Next.js/SSR, and zero ORM**.
 
 ---
 
@@ -15,11 +15,11 @@ Designed as a flagship engineering portfolio for the **Pranata Komputer (APIG 01
   - **Stage 2 (Turf.js):** Exact geometric verification using `@turf/boolean-point-in-polygon` (region membership) and `@turf/distance` (Haversine meters).
 - **Interactive Thematic Map (Leaflet + React):**
   - Full-viewport map with zoom controls, metric scale bar, and live `EPSG:4326` tabular cursor coordinates.
-  - Multi-basemap switcher (**Light Cartographic Gray** keyless Positron-style, **OpenStreetMap**, **Esri World Imagery**) + toggleable choropleth, category overlays, and collapsible **BIG Standard Layer Metadata**.
+  - Multi-basemap switcher (**Light Cartographic Gray** keyless Positron-style, **OpenStreetMap**, **Esri World Imagery**) + toggleable choropleth, category overlays, and collapsible **Layer Metadata**.
   - **Region Inspection Mode (Default):** Subdistrict polygon selection, density/km² KPIs, **Recharts** category breakdown chart, and verified facility directory.
   - **Reachability / Buffer Analysis Mode:** Click anywhere on the map with `1 km`, `3 km`, or `5 km` radius presets to visualize coverage circles and inspect facilities sorted ascending by exact Haversine distance.
 - **Standards-Compliant GeoJSON & Data Export:**
-  - RFC 7946 GeoJSON responses, filter-aware **GeoJSON** & **CSV** attachment downloads, and layer metadata aligned with **Standar Data Geospasial BIG**.
+  - RFC 7946 GeoJSON responses, filter-aware **GeoJSON** & **CSV** attachment downloads, and structured **EPSG:4326** layer metadata.
   - Interactive **OpenAPI 3.1** specification (`/api/openapi`) and documentation UI (`/api/docs`).
 - **Open-Data Ingestion & Spatial Benchmarking:**
   - Reproducible local seeding (`≥12` subdistricts, `≥150` facilities, plus `--scale-benchmark 10000` synthetic scaling).
@@ -90,7 +90,7 @@ cp .env.example .env
 # 3. Initialize SQLite/libSQL tables and composite BBox indexes
 npm run db:init
 
-# 4. Seed Kota Depok & Kabupaten Bogor polygons, facilities, and BIG layer metadata
+# 4. Seed Kota Depok & Kabupaten Bogor polygons, facilities, and layer metadata
 npm run db:seed
 
 # 5. Start local Hono API + Vite React dev server (with /api proxy)

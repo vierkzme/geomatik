@@ -1113,7 +1113,7 @@ export async function seedIntoClient(
     "write",
   );
 
-  // Insert 4 BIG-aligned layer metadata records
+  // Insert 4 thematic layer metadata records
   await db.batch(
     LAYER_METADATA_SEED.map((m) => ({
       sql: `

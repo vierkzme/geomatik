@@ -183,7 +183,7 @@ describe("Hono REST & GeoJSON API Integration (Isolated :memory: libSQL)", () =>
     });
   });
 
-  it("GET /api/v1/layers returns 4 BIG-aligned EPSG:4326 thematic layer metadata entries", async () => {
+  it("GET /api/v1/layers returns 4 EPSG:4326 thematic layer metadata entries", async () => {
     const res = await testApp.request("/api/v1/layers");
     expect(res.status).toBe(200);
     const body = (await res.json()) as {

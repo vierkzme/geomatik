@@ -136,7 +136,7 @@ export default function App() {
     [visibleCategories],
   );
 
-  // Load boundaries and BIG layer metadata on startup / retry
+  // Load boundaries and layer metadata on startup / retry
   useEffect(() => {
     const controller = new AbortController();
     Promise.all([
@@ -313,7 +313,7 @@ export default function App() {
 
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      {/* Top Institutional Bar — 48px Height + 3px BIG Maritime Navy Rule */}
+      {/* Top Institutional Bar — 48px Height + 3px Maritime Navy Rule */}
       <header className="h-12 shrink-0 z-[1200] border-t-[3px] border-t-[var(--brand-navy)] border-b border-b-[var(--border-default)] bg-[var(--bg-surface)] px-2 sm:px-3 lg:px-4 flex items-center justify-between gap-1.5 sm:gap-2">
         {/* Left: Emblem + Wordmark */}
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">

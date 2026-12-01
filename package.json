@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Thematic WebGIS portal for public facility coverage analysis across Kota Depok and Kabupaten Bogor (BIG APIG 01 portfolio)",
+  "description": "Thematic WebGIS portal for public facility coverage analysis across Kota Depok and Kabupaten Bogor",
   "scripts": {
     "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
     "dev:api": "tsx watch api/_lib/server.ts",

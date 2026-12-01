@@ -252,7 +252,7 @@ export function createApp(options: AppOptions = {}): Hono {
     return c.json(payload, 200);
   });
 
-  // 2. Thematic layer metadata catalog (BIG Standard)
+  // 2. Thematic layer metadata catalog
   app.get("/api/v1/layers", async (c) => {
     const db = options.db ?? getDb();
     const layers = await queryLayerMetadata(db);

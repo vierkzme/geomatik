@@ -162,7 +162,7 @@ export function LayerSwitcher({
             </div>
           </div>
 
-          {/* Collapsible BIG Geospatial Metadata Section */}
+          {/* Collapsible Geospatial Layer Metadata Section */}
           <div className="pt-2.5 border-t border-[var(--border-subtle)]">
             <button
               type="button"
@@ -172,7 +172,7 @@ export function LayerSwitcher({
             >
               <span className="inline-flex items-center gap-1.5">
                 <Database className="w-3.5 h-3.5" />
-                <span>Layer Metadata (BIG Standard)</span>
+                <span>Layer Metadata</span>
               </span>
               {metadataOpen ? (
                 <ChevronUp className="w-3.5 h-3.5" />

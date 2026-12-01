@@ -53,7 +53,7 @@ CREATE INDEX IF NOT EXISTS idx_facilities_lat_lng
 CREATE INDEX IF NOT EXISTS idx_facilities_kode_wilayah
   ON public_facilities (kode_wilayah);
 
--- 3. Geospatial Layer Metadata Registry (Aligned with Standar Data Geospasial BIG)
+-- 3. Geospatial Layer Metadata Registry (EPSG:4326)
 CREATE TABLE IF NOT EXISTS layer_metadata (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   layer_name TEXT NOT NULL UNIQUE,
